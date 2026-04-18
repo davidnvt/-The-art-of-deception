@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The Art of Deception | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .mc-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.1s;
+            font-size: 0.73rem;
+            border: 1px solid #e9edf2;
+        }
+        .mc-option input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .summary-word-list {
+            background: #f9f7f0;
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin: 15px 0;
+            font-size: 0.7rem;
+            border: 1px solid #e5e0d0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            justify-content: center;
+        }
+        .summary-word-list span {
+            font-weight: 600;
+            font-family: monospace;
+            background: white;
+            padding: 2px 10px;
+            border-radius: 30px;
+            border: 1px solid #dcd5c0;
+        }
+        .summary-blank-line {
+            background: #fef9e6;
+            padding: 12px 16px;
+            border-radius: 20px;
+            margin: 12px 0;
+            line-height: 2;
+        }
+        .summary-blank-line strong {
+            background: #e6f0ec;
+            padding: 2px 6px;
+            border-radius: 20px;
+            margin-right: 4px;
+        }
+        .inline-select {
+            display: inline-block;
+            margin: 0 6px;
+        }
+        .inline-select select {
+            padding: 4px 10px;
+            font-size: 0.7rem;
+            border-radius: 40px;
+            border: 1.5px solid #cbd5e1;
+            background: white;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .yn-radio-group, .tf-radio-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .yn-radio-group label, .tf-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .question-block {
+            margin-bottom: 18px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 6px;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .summary-heading {
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 0.75rem;
+            text-align: center;
+            color: #1f3e48;
+            background: #f0f4fa;
+            display: inline-block;
+            width: 100%;
+            padding: 5px 0;
+            border-radius: 30px;
+        }
+        hr {
+            margin: 14px 0;
+            border-color: #e2e9f0;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (clean, no highlights) -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-mask"></i> The art of deception<br><span style="font-size:0.85rem; font-style:italic;">Do tiny changes of facial expression show whether someone is telling lies?</span></h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> Psychology & Lie Detection</span>
+            </div>
+        </div>
+
+        <!-- Full passage text (The art of deception) -->
+        <p><strong>The art of deception</strong></p>
+        <p><em>Do tiny changes of facial expression show whether someone is telling lies?</em></p>
+        <p>Forty years ago, the research psychologist Dr. Paul Ekman was addressing a group of young psychiatrists in training when he was asked a question, the answer to which has kept him busy ever since. Suppose the group wanted to know: a particular patient swears they are telling the truth. They look and sound sincere. So here is the question: is there any way you can be sure they are telling the truth? Ekman did not know the answer then but wanted to find out.</p>
+        <p>As part of his research, he had already filmed a series of 12-minute interviews with psychiatric patients. In a subsequent conversation, one of the patients said that he had lied to him. So, Ekman sat and looked at the film but saw nothing noteworthy. Then he slowed it down and looked again. Then he slowed it even further. And suddenly, there, across just two frames of the film, he saw it: an intense expression of extreme anguish. It lasted less than a 15th of a second, but once he had spotted the first expression, he soon found three more examples in that same interview. He termed his discovery "micro-expression": very rapid intense demonstrations of emotion that the subject intended to be concealed.</p>
+        <p>Over the course of the next four decades, Ekman successfully demonstrated a proposition first suggested by Charles Darwin: that the ways in which we express disgust, contempt, fear, surprise, happiness, and sadness are universal. The facial muscles triggered by those seven basic emotions are, he has shown, essentially standard, regardless of language and culture, from the US to Japan and Brazil to Papua New Guinea. What is more, expressions of emotion are impossible to suppress and, particularly when we are lying, micro-expressions of powerfully felt emotions will inevitably flit across our face before we get the chance to stop them.</p>
+        <p>Fortunately for liars, most people will fail to spot these fleeting signals of inner torment. Of the 15,000 Ekman has tested, only 50 people, whom he calls "naturals," have been able to do it. But given a little more training, Ekman says, almost anyone can develop the skill. He should know, since these tests were completed in the mid-1980s and the first publication of his research, he has been called in by the FBI and CIA (among countless more law enforcement and other agencies around the world), not just to solve cases, but to teach them how to use his techniques for themselves. He has held workshops for defense and prosecution lawyers, health professionals, even jealous spouses, all of them wanting to know exactly when someone is not being 100 per cent candid.</p>
+        <p>Most recently, Ekman's research has featured in a new television series about the exploits of the fictional Dr. Cal Lightman, a scientist who studies involuntary body language to discover not only if you are lying but why you might have been motivated to do so. According to the publicity blurb, Lightman is a human lie detector, even more accurate than a polygraph test. Ekman concedes he was skeptical when the producer first approached him with the idea of turning his life's work into a TV series, and initially would have stopped the project if he could. In particular, he was fearful that the show would exaggerate the effectiveness of his techniques and create the quite inaccurate impression among audiences that criminals could no longer hope to get away with lying. In the worst-case scenario, he was concerned about unfair convictions, that one day someone not properly trained in his techniques might be sitting on a jury and wrongly find someone guilty of a crime simply on the basis of a television programme.</p>
+        <p>In the end, though, he was won over because the series is unusual in several respects. It is the first time, as far as Ekman is aware, that a commercial TV drama has been based on the work of just one scientist. That scientist is also deeply involved in the project, talking through plot ideas and checking five successive drafts of each script to ensure details are correct. He was also impressed with the producer's manifestly serious and well-intentioned reasons for making the programme. Now that the first series has been completed, he believes probably 80-90 per cent of the show is based on fact and that's good enough for what it is, after all, a drama, not a documentary.</p>
+        <p>Ekman, incidentally, professes to have been a terrible liar ever since he was a small boy and observes that the ability to detect a lie and the ability to lie successfully are completely unrelated. He has been asked by people running for high office if he could teach them to become more credible with the public but has always refused to use his skills in that way on ethical grounds. He also insists that there are various kinds of lies. A "true" lie can be identified by having two essential characteristics: there must be a deliberate intent to mislead and there must be no notification that this is what is occurring. This means that an actor or a poker player isn't a true liar. They are supposed to deceive you, it's part of the game, and the same is true of flattery. He prefers to focus on the kinds of lies where the liar would be in grave trouble if they were found out and where the target would feel properly aggrieved if they knew.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- QUESTIONS 27–31 Multiple Choice -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 27–31</div>
+                <div class="instruction-text">
+                    Choose the correct letter, <strong>A, B, C or D</strong>.<br>
+                    Write the correct letter in boxes <strong>27–31</strong> on your answer sheet.
+                </div>
+                <!-- Q27 -->
+                <div class="question-block" id="q27-block">
+                    <div class="question-text"><strong>27.</strong> According to the writer, Ekman became interested in lying after a question from</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q27" value="A"> A. peers</label>
+                        <label><input type="radio" name="q27" value="B"> B. patients</label>
+                        <label><input type="radio" name="q27" value="C"> C. students</label>
+                        <label><input type="radio" name="q27" value="D"> D. teachers</label>
+                    </div>
+                    <div id="exp-27" class="explanation-box"></div>
+                </div>
+                <!-- Q28 -->
+                <div class="question-block" id="q28-block">
+                    <div class="question-text"><strong>28.</strong> The writer refers to the 12-minute interviews in order to</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q28" value="A"> A. illustrate how frequently patients lie</label>
+                        <label><input type="radio" name="q28" value="B"> B. describe the origins of Ekman's theories</label>
+                        <label><input type="radio" name="q28" value="C"> C. compare Ekman's research to previous studies</label>
+                        <label><input type="radio" name="q28" value="D"> D. show how patients' behaviour is affected by filming</label>
+                    </div>
+                    <div id="exp-28" class="explanation-box"></div>
+                </div>
+                <!-- Q29 -->
+                <div class="question-block" id="q29-block">
+                    <div class="question-text"><strong>29.</strong> What is the writer's point in the third paragraph?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q29" value="A"> A. micro-expressions are common to all people</label>
+                        <label><input type="radio" name="q29" value="B"> B. recent research has refuted an old idea</label>
+                        <label><input type="radio" name="q29" value="C"> C. with practice we can learn to control our micro-expressions</label>
+                        <label><input type="radio" name="q29" value="D"> D. human society is too complex to allow for generalisations</label>
+                    </div>
+                    <div id="exp-29" class="explanation-box"></div>
+                </div>
+                <!-- Q30 -->
+                <div class="question-block" id="q30-block">
+                    <div class="question-text"><strong>30.</strong> What are we told about Ekman's conclusions from his tests?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q30" value="A"> A. It's natural for people to lie</label>
+                        <label><input type="radio" name="q30" value="B"> B. Few untrained people can detect lies</label>
+                        <label><input type="radio" name="q30" value="C"> C. most liars suffer from periods of depression</label>
+                        <label><input type="radio" name="q30" value="D"> D. all of his subjects were trained to identify micro-expressions</label>
+                    </div>
+                    <div id="exp-30" class="explanation-box"></div>
+                </div>
+                <!-- Q31 -->
+                <div class="question-block" id="q31-block">
+                    <div class="question-text"><strong>31.</strong> What point does the writer make about Ekman's techniques in the fourth paragraph?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q31" value="A"> A. They take decades to teach</label>
+                        <label><input type="radio" name="q31" value="B"> B. they have been in great demand</label>
+                        <label><input type="radio" name="q31" value="C"> C. They have aroused the suspicions of some agencies</label>
+                        <label><input type="radio" name="q31" value="D"> D. they can be used by a limited range of occupations</label>
+                    </div>
+                    <div id="exp-31" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS 32–36 Summary Completion with word list A-H and numbered blanks -->
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 32–36</div>
+                <div class="instruction-text">
+                    Complete the summary using the list of words, <strong>A–H</strong>, below.<br>
+                    Write the correct letter, <strong>A–H</strong>, in boxes <strong>32–36</strong> on your answer sheet.
+                </div>
+                <!-- Word list displayed separately -->
+                <div class="summary-word-list">
+                    <span>A. consequences</span> <span>B. crimes</span> <span>C. False beliefs</span> <span>D. motives</span>
+                    <span>E. justice</span> <span>F. accuracy</span> <span>G. acting</span> <span>H. research</span> <span>I. ratings</span>
+                </div>
+                <div class="summary-heading">🎬 The television series based on Ekman's work</div>
+                <div class="summary-blank-line">
+                    A new TV series based on Ekman's work features a hero named Lightman, who detects lies. Initially, Ekman was unenthusiastic about the TV project because he feared the possibility of encouraging viewers <strong>32</strong> 
+                    <span class="inline-select"><select id="summ-32"><option value="">-- Select --</option><option value="A">A consequences</option><option value="B">B crimes</option><option value="C">C False beliefs</option><option value="D">D motives</option><option value="E">E justice</option><option value="F">F accuracy</option><option value="G">G acting</option><option value="H">H research</option><option value="I">I ratings</option></select></span> ___. 
+                    For example, he was worried that one day the programme could result in <strong>33</strong> 
+                    <span class="inline-select"><select id="summ-33"><option value="">-- Select --</option><option value="A">A consequences</option><option value="B">B crimes</option><option value="C">C False beliefs</option><option value="D">D motives</option><option value="E">E justice</option><option value="F">F accuracy</option><option value="G">G acting</option><option value="H">H research</option><option value="I">I ratings</option></select></span> ___ not being carried out. 
+                    Ultimately though, he has given the show his blessing because he is not aware of any other comparable programme based on a single person's <strong>34</strong> 
+                    <span class="inline-select"><select id="summ-34"><option value="">-- Select --</option><option value="A">A consequences</option><option value="B">B crimes</option><option value="C">C False beliefs</option><option value="D">D motives</option><option value="E">E justice</option><option value="F">F accuracy</option><option value="G">G acting</option><option value="H">H research</option><option value="I">I ratings</option></select></span> ___. 
+                    The <strong>35</strong> 
+                    <span class="inline-select"><select id="summ-35"><option value="">-- Select --</option><option value="A">A consequences</option><option value="B">B crimes</option><option value="C">C False beliefs</option><option value="D">D motives</option><option value="E">E justice</option><option value="F">F accuracy</option><option value="G">G acting</option><option value="H">H research</option><option value="I">I ratings</option></select></span> ___ of the show's producer have been another pleasant surprise and, considering the genre of the programme, Ekman is happy with the show's overall <strong>36</strong> 
+                    <span class="inline-select"><select id="summ-36"><option value="">-- Select --</option><option value="A">A consequences</option><option value="B">B crimes</option><option value="C">C False beliefs</option><option value="D">D motives</option><option value="E">E justice</option><option value="F">F accuracy</option><option value="G">G acting</option><option value="H">H research</option><option value="I">I ratings</option></select></span> ___.
+                </div>
+                <div id="exp-summary-group" class="explanation-box"></div>
+            </div>
+
+            <!-- QUESTIONS 37–40 TRUE / FALSE / NOT GIVEN -->
+            <div class="quiz-card">
+                <div class="section-title">🔍 Questions 37–40</div>
+                <div class="instruction-text">
+                    In boxes <strong>37–40</strong> on your answer sheet, write<br>
+                    <strong>TRUE</strong> – if the statement agrees with the claims of the writer<br>
+                    <strong>FALSE</strong> – if the statement contradicts the claims of the writer<br>
+                    <strong>NOT GIVEN</strong> – if it is impossible to say what the writer thinks about this
+                </div>
+                <div id="tf-questions">
+                    <div class="question-block">
+                        <div class="question-text"><strong>37.</strong> Ekman regrets the lies he told as a child.</div>
+                        <div class="tf-radio-group" data-q="37">
+                            <label><input type="radio" name="q37" value="TRUE"> TRUE</label>
+                            <label><input type="radio" name="q37" value="FALSE"> FALSE</label>
+                            <label><input type="radio" name="q37" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                        <div id="exp-37" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>38.</strong> People who are good at lying tend to be good at detecting lies.</div>
+                        <div class="tf-radio-group" data-q="38">
+                            <label><input type="radio" name="q38" value="TRUE"> TRUE</label>
+                            <label><input type="radio" name="q38" value="FALSE"> FALSE</label>
+                            <label><input type="radio" name="q38" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                        <div id="exp-38" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>39.</strong> Ekman has worked with poker players to help them lie more convincingly.</div>
+                        <div class="tf-radio-group" data-q="39">
+                            <label><input type="radio" name="q39" value="TRUE"> TRUE</label>
+                            <label><input type="radio" name="q39" value="FALSE"> FALSE</label>
+                            <label><input type="radio" name="q39" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                        <div id="exp-39" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>40.</strong> Ekman is more interested in the types of lies with serious consequences.</div>
+                        <div class="tf-radio-group" data-q="40">
+                            <label><input type="radio" name="q40" value="TRUE"> TRUE</label>
+                            <label><input type="radio" name="q40" value="FALSE"> FALSE</label>
+                            <label><input type="radio" name="q40" value="NOT GIVEN"> NOT GIVEN</label>
+                        </div>
+                        <div id="exp-40" class="explanation-box"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Correct answers based on passage (Cambridge IELTS style)
+    const CORRECT = {
+        q27: "C", q28: "B", q29: "A", q30: "B", q31: "B",
+        q32: "C",   // False beliefs
+        q33: "E",   // justice
+        q34: "H",   // research
+        q35: "D",   // motives
+        q36: "F",   // accuracy
+        q37: "NOT GIVEN",
+        q38: "FALSE",
+        q39: "NOT GIVEN",
+        q40: "TRUE"
+    };
+
+    let submitted = false;
+
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function getSummaryValue(id) {
+        const select = document.getElementById(id);
+        return select ? select.value : "";
+    }
+
+    function collectAnswers() {
+        return {
+            q27: getRadioValue("q27"), q28: getRadioValue("q28"), q29: getRadioValue("q29"), q30: getRadioValue("q30"), q31: getRadioValue("q31"),
+            q32: getSummaryValue("summ-32"),
+            q33: getSummaryValue("summ-33"),
+            q34: getSummaryValue("summ-34"),
+            q35: getSummaryValue("summ-35"),
+            q36: getSummaryValue("summ-36"),
+            q37: getRadioValue("q37"), q38: getRadioValue("q38"), q39: getRadioValue("q39"), q40: getRadioValue("q40")
+        };
+    }
+
+    function getExplanation(questionId, userVal, correctVal, type) {
+        const explanations = {
+            27: "Paragraph 1: Ekman was addressing young psychiatrists in training (students) when a question sparked his lifelong research. Correct: C (students).",
+            28: "The 12-minute interviews led Ekman to discover micro-expressions, forming the origin of his theories. Correct: B.",
+            29: "Third paragraph: universal emotions across cultures, micro-expressions are common to all people. Correct: A.",
+            30: "Only 50 out of 15,000 could spot micro-expressions naturally → few untrained can detect lies. Correct: B.",
+            31: "FBI, CIA, agencies worldwide requested his training → great demand. Correct: B.",
+            32: "Ekman feared the show would create inaccurate impressions / false beliefs. Correct: C (False beliefs).",
+            33: "He worried about unfair convictions → justice not being carried out. Correct: E (justice).",
+            34: "First TV drama based on work of single scientist → research. Correct: H (research).",
+            35: "Producer's serious and well-intentioned reasons → motives. Correct: D (motives).",
+            36: "Ekman satisfied with show's factual basis → accuracy. Correct: F (accuracy).",
+            37: "He admits being a terrible liar as a boy, but no mention of regret. → NOT GIVEN.",
+            38: "Passage: ability to detect lies and ability to lie are completely unrelated → FALSE.",
+            39: "No evidence he worked with poker players to help them lie; actors/poker players mentioned but not training. → NOT GIVEN.",
+            40: "He prefers lies where liar would be in grave trouble → serious consequences. → TRUE."
+        };
+        let status = (userVal === correctVal) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userVal === "") ? "(not answered)" : userVal;
+        // map letter to full word for summary
+        const wordMap = {"A":"consequences","B":"crimes","C":"False beliefs","D":"motives","E":"justice","F":"accuracy","G":"acting","H":"research","I":"ratings"};
+        let displayCorrect = correctVal;
+        let displayUser = userDisplay;
+        if (type === 'summ' || (questionId >= 32 && questionId <= 36)) {
+            displayCorrect = wordMap[correctVal] ? `${correctVal} (${wordMap[correctVal]})` : correctVal;
+            displayUser = wordMap[userVal] ? `${userVal} (${wordMap[userVal]})` : (userVal || "blank");
+        }
+        return `<strong>${status}</strong><br>Your answer: ${displayUser} | Correct: ${displayCorrect}<br><br>📖 ${explanations[questionId]}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+
+        // MC 27-31
+        for (let i = 27; i <= 31; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct, 'mc');
+                expDiv.classList.add("show");
+            }
+        }
+
+        // Summary 32-36
+        let summaryHtml = `<strong>📋 Summary answers (32–36) — each blank:</strong><br>`;
+        let summaryScore = 0;
+        for (let i = 32; i <= 36; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            const isOk = (userAns === correct);
+            if (isOk) summaryScore++;
+            const wordMap = {"A":"consequences","B":"crimes","C":"False beliefs","D":"motives","E":"justice","F":"accuracy","G":"acting","H":"research","I":"ratings"};
+            const correctWord = wordMap[correct] || correct;
+            const userWord = wordMap[userAns] || (userAns || "blank");
+            summaryHtml += `<p><strong>${i}.</strong> Your: ${userWord} (${userAns || '—'}) → ${isOk ? '✓ Correct' : '✗ Wrong (correct: '+correctWord+' / '+correct+')'}</p>`;
+            summaryHtml += `<div class="word-detail">📖 ${getExplanation(i, userAns, correct, 'summ').split('<br><br>📖')[1] || getExplanation(i, userAns, correct, 'summ')}</div>`;
+        }
+        totalScore += summaryScore;
+        const summaryExpDiv = document.getElementById("exp-summary-group");
+        if (summaryExpDiv) {
+            summaryExpDiv.innerHTML = summaryHtml;
+            summaryExpDiv.classList.add("show");
+        }
+
+        // TRUE/FALSE/NOT GIVEN 37-40
+        for (let i = 37; i <= 40; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct, 'tf');
+                expDiv.classList.add("show");
+            }
+        }
+
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+
+        // disable all interactive except reset
+        document.querySelectorAll('input[type="radio"], select, .btn-submit').forEach(el => {
+            if (el.id !== "resetQuizBtn") el.disabled = true;
+        });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        // clear MC radios 27-31
+        for (let i = 27; i <= 31; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        // clear summary selects 32-36
+        for (let i = 32; i <= 36; i++) {
+            const sel = document.getElementById(`summ-${i}`);
+            if (sel) sel.value = "";
+        }
+        const sumExp = document.getElementById("exp-summary-group");
+        if (sumExp) sumExp.classList.remove("show");
+        // clear TF radios 37-40
+        for (let i = 37; i <= 40; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        // re-enable all inputs
+        document.querySelectorAll('input[type="radio"], select').forEach(el => el.disabled = false);
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) submitBtn.disabled = false;
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+    }
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
